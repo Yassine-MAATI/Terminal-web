@@ -7,22 +7,26 @@
 ## Get started!
 
     **Clone the repository**
-    ```bash
+    `bash
     git clone https://github.com/Yassine-MAATI/Terminal-web.git
     cd Terminal-Front
-    ```
+    `
     
-    **Start the development enviroment**
-    ```
-    docker compose up --build
-    ```
+    **build the development enviroment**
+    `
+    make build
+    `
+    **start the project**
+    `
+    make run
+    `
 
-    **Install new packages**
-    ```
-    docker compose exec frontend npm install <package-name>
-    ```
+    **Open terminal in the runing docker**
+    `
+    make shell
+    `
 
     **Stop the Container**
-    ```
-    docker compose down
-    ```
+    `
+    make down
+    `
