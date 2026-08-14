@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      # Mounts your local code into the container so edits show up live
+      - .:/app
+      # Prevents the container from overwriting its own node_modules with your local ones
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
