@@ -1,0 +1,149 @@
+import { useEffect, useRef, useState } from "react";
+
+const WELCOME_LINES = [
+  "Welcome to your Kitty-inspired terminal.",
+  "This is an early version of the project.",
+  "",
+  "Type `help` to see the available commands.",
+  "",
+];
+
+const COMMANDS = {
+  help: [
+    "Available commands:",
+    "  help    Show this message",
+    "  clear   Clear the terminal",
+  ],
+  clear: [],
+};
+
+export default function TerminalWindow() {
+  const [position, setPosition] = useState({ x: 54, y: 60 });
+  const [lines, setLines] = useState(WELCOME_LINES);
+  const [input, setInput] = useState("");
+  const [isDragging, setIsDragging] = useState(false);
+
+  const terminalRef = useRef(null);
+  const dragRef = useRef({
+    offsetX: 0,
+    offsetY: 0,
+  });
+
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const handleMouseMove = (event) => {
+      setPosition({
+        x: event.clientX - dragRef.current.offsetX,
+        y: event.clientY - dragRef.current.offsetY,
+      });
+    };
+
+    const handleMouseUp = () => {
+      setIsDragging(false);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseup", handleMouseUp);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isDragging]);
+
+  const startDragging = (event) => {
+    // Only the window header starts dragging.
+    if (event.button !== 0) return;
+
+    const rect = terminalRef.current.getBoundingClientRect();
+
+    dragRef.current = {
+      offsetX: event.clientX - rect.left,
+      offsetY: event.clientY - rect.top,
+    };
+
+    setIsDragging(true);
+  };
+
+  const runCommand = (command) => {
+    const normalized = command.trim();
+
+    if (!normalized) {
+      setLines((current) => [...current, "$> "]);
+      return;
+    }
+
+    if (normalized === "clear") {
+      setLines([]);
+      return;
+    }
+
+    const result = COMMANDS[normalized];
+
+    if (result) {
+      setLines((current) => [
+        ...current,
+        `$> ${normalized}`,
+        ...result,
+      ]);
+      return;
+    }
+
+    setLines((current) => [
+      ...current,
+      `$> ${normalized}`,
+      `command not found: ${normalized}`,
+    ]);
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter") {
+      runCommand(input);
+      setInput("");
+    }
+  };
+
+  return (
+    <section
+      ref={terminalRef}
+      className={`terminal-window ${isDragging ? "is-dragging" : ""}`}
+      style={{
+        left: `${position.x}px`,
+        top: `${position.y}px`,
+      }}
+    >
+      <header
+        className="terminal-header"
+        onMouseDown={startDragging}
+        title="Drag terminal"
+      >
+        <div className="terminal-header-title">terminal</div>
+      </header>
+
+      <div className="terminal-body">
+        <div className="terminal-output">
+          {lines.map((line, index) => (
+            <div className="terminal-line" key={`${index}-${line}`}>
+              {line || " "}
+            </div>
+          ))}
+
+          <div className="terminal-input-row">
+            <span className="terminal-prompt">$&gt;</span>
+            <input
+              autoFocus
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              onKeyDown={handleKeyDown}
+              spellCheck={false}
+              autoComplete="off"
+              aria-label="Terminal input"
+            />
+            <span className="terminal-cursor" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
