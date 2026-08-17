@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { handleTerminalInput } from "../tools/cmd/main.js";
 
 const WELCOME_LINES = [
   "Welcome to your Kitty-inspired terminal.",
@@ -7,15 +8,6 @@ const WELCOME_LINES = [
   "Type `help` to see the available commands.",
   "",
 ];
-
-const COMMANDS = {
-  help: [
-    "Available commands:",
-    "  help    Show this message",
-    "  clear   Clear the terminal",
-  ],
-  clear: [],
-};
 
 export default function TerminalWindow() {
   const [position, setPosition] = useState({ x: 54, y: 60 });
@@ -67,34 +59,36 @@ export default function TerminalWindow() {
   };
 
   const runCommand = (command) => {
-    const normalized = command.trim();
+    const trimmed = command.trim();
 
-    if (!normalized) {
+    if (!trimmed) {
       setLines((current) => [...current, "$> "]);
       return;
     }
 
-    if (normalized === "clear") {
+    const [commandName] = trimmed.split(/\s+/);
+    if (commandName.toLowerCase() === "clear") {
       setLines([]);
       return;
     }
 
-    const result = COMMANDS[normalized];
+    setLines((current) => [...current, `$> ${trimmed}`]);
 
-    if (result) {
-      setLines((current) => [
-        ...current,
-        `$> ${normalized}`,
-        ...result,
-      ]);
-      return;
-    }
+    const terminalContext = {
+      clearScreen: () => {
+        setLines([]);
+      },
+      printLine: (text) => {
+        if (typeof text === 'string') {
+          const splitLines = text.split('\n');
+          setLines((current) => [...current, ...splitLines]);
+        } else {
+          setLines((current) => [...current, text]);
+        }
+      }
+    };
 
-    setLines((current) => [
-      ...current,
-      `$> ${normalized}`,
-      `command not found: ${normalized}`,
-    ]);
+    handleTerminalInput(trimmed, terminalContext);
   };
 
   const handleKeyDown = (event) => {
