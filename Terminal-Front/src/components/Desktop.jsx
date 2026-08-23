@@ -1,4 +1,3 @@
-import { useState } from "react";
 import TerminalWindow from "./TerminalWindow.jsx";
 
 export default function Desktop({ bg, children }) {

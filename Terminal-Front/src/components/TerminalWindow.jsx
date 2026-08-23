@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { handleTerminalInput } from "../tools/cmd/main.js";
+import { useVFSStore } from "../tools/vfsStore.js";
 
 const WELCOME_LINES = [
   "Welcome to your Kitty-inspired terminal.",
@@ -30,6 +31,7 @@ export default function TerminalWindow() {
   const [lines, setLines] = useState(WELCOME_LINES);
   const [input, setInput] = useState("");
   const [isDragging, setIsDragging] = useState(false);
+  const currentDir = useVFSStore((state) => state.currentDir);
 
   const terminalRef = useRef(null);
   const dragRef = useRef({
@@ -78,7 +80,7 @@ export default function TerminalWindow() {
     const trimmed = command.trim();
 
     if (!trimmed) {
-      setLines((current) => [...current, "$> "]);
+      setLines((current) => [...current, `[${currentDir}] $> `]);
       return;
     }
 
@@ -88,7 +90,7 @@ export default function TerminalWindow() {
       return;
     }
 
-    setLines((current) => [...current, `$> ${trimmed}`]);
+    setLines((current) => [...current, `[${currentDir}] $> ${trimmed}`]);
 
     const terminalContext = {
       clearScreen: () => {
@@ -140,7 +142,7 @@ export default function TerminalWindow() {
           ))}
 
           <div className="terminal-input-row">
-            <span className="terminal-prompt">$&gt;</span>
+            <span className="terminal-prompt">[{currentDir}] $&gt;</span>
             <input
               autoFocus
               value={input}
