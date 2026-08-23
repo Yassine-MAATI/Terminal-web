@@ -11,7 +11,23 @@ const WELCOME_LINES = [
 ];
 
 export default function TerminalWindow() {
-  const [position, setPosition] = useState({ x: 54, y: 60 });
+  const [position, setPosition] = useState(() => {
+    const saved = localStorage.getItem("window-position");
+
+    if (saved) {
+      return JSON.parse(saved);
+    }
+
+    return {
+      x: (window.innerWidth - 900) / 2,
+      y: (window.innerHeight - 600) / 2,
+    };
+  });
+
+  useEffect(() => {
+    localStorage.setItem("window-position", JSON.stringify(position));
+  }, [position]);
+
   const [lines, setLines] = useState(WELCOME_LINES);
   const [input, setInput] = useState("");
   const [isDragging, setIsDragging] = useState(false);
@@ -81,13 +97,13 @@ export default function TerminalWindow() {
         setLines([]);
       },
       printLine: (text) => {
-        if (typeof text === 'string') {
-          const splitLines = text.split('\n');
+        if (typeof text === "string") {
+          const splitLines = text.split("\n");
           setLines((current) => [...current, ...splitLines]);
         } else {
           setLines((current) => [...current, text]);
         }
-      }
+      },
     };
 
     handleTerminalInput(trimmed, terminalContext);

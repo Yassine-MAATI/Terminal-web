@@ -25,4 +25,3 @@ export const commands = {
   [cat.name]: cat,
   [touch.name]: touch
 };
-
