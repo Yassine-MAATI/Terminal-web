@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./LockScreen.css";
+import "../css/LockScreen.css";
 
 const DEFAULT_BG =
   "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=85";
