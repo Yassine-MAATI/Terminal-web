@@ -1,0 +1,308 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+.lockscreen {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  overflow: hidden;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.86);
+  font-family: Inter, system-ui, sans-serif;
+  background: #09080b;
+}
+
+.lockscreen__background {
+  position: absolute;
+  inset: -24px;
+  z-index: -2;
+  background-image: var(--lockscreen-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(9px) saturate(0.92) brightness(0.48);
+}
+
+.lockscreen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 48% 42% at 50% 22%,
+      rgba(234, 47, 67, 0.52) 0%,
+      rgba(164, 18, 39, 0.24) 34%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 75% 70% at 52% 72%,
+      rgba(45, 3, 12, 0.22),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.28),
+      rgba(3, 3, 5, 0.58) 72%,
+      rgba(0, 0, 0, 0.72)
+    );
+}
+
+.lockscreen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    rgba(0, 0, 0, 0.55),
+    transparent 32%,
+    rgba(115, 4, 20, 0.18) 58%,
+    rgba(0, 0, 0, 0.5)
+  );
+}
+
+.lockscreen__center {
+  width: min(90vw, 520px);
+  text-align: center;
+  transform: translateY(-2vh);
+}
+
+.lockscreen__lock {
+  width: 25px;
+  height: 25px;
+  margin: 0 auto 18px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 25px;
+  line-height: 25px;
+}
+
+.lockscreen__time {
+  display: block;
+  font-size: clamp(5rem, 11vw, 7.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.075em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.lockscreen__date {
+  margin-top: 12px;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.lockscreen__login {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lockscreen__avatar-wrap {
+  width: 96px;
+  height: 96px;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.08)
+  );
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.lockscreen__avatar {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #17151c;
+}
+
+.lockscreen__greeting {
+  margin-top: 9px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.lockscreen__password {
+  width: 142px;
+  height: 34px;
+  margin-top: 9px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: white;
+  text-align: center;
+  font: inherit;
+  font-size: 0.68rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    width 160ms ease,
+    background 160ms ease;
+}
+
+.lockscreen__password::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.lockscreen__password:focus {
+  width: 190px;
+  background: rgba(255, 255, 255, 0.21);
+}
+
+/*
+.music-card {
+  position: fixed;
+  left: 50%;
+  bottom: 7.5vh;
+  transform: translateX(-50%);
+  width: min(330px, calc(100vw - 32px));
+  min-height: 80px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  column-gap: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 9px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.14),
+      rgba(255, 255, 255, 0.045)
+    ),
+    rgba(35, 32, 40, 0.32);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+}
+
+.music-card__cover {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 65% 30%, #f7b0a5, transparent 18%),
+    radial-gradient(circle at 35% 75%, #4a1018, transparent 45%),
+    linear-gradient(135deg, #10080a, #b83d48 55%, #2a080e);
+}
+
+.music-card__cover span {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.music-card__info {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.music-card__info strong {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.74rem;
+}
+
+.music-card__info > span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.music-card__progress {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  font-size: 0.46rem;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.music-card__track {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.music-card__fill {
+  width: 39%;
+  height: 100%;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.music-card__track i {
+  position: absolute;
+  left: 39%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+}
+
+.music-card__controls {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+}
+
+.music-card__controls button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.music-card__controls .pause {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.music-card__spotify {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 0.48rem;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.music-card__spotify span {
+  color: #9be15d;
+}
+*/
+@media (max-width: 600px) {
+  .lockscreen__time {
+    font-size: clamp(4.3rem, 20vw, 6rem);
+  }
+  /* .music-card {
+    bottom: 4vh;
+  } */
+}
