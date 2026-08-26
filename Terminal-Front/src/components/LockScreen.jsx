@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "../css/LockScreen.css";
+import { Lock } from "lucide-react";
 
 const DEFAULT_BG =
   "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=85";
@@ -48,7 +49,7 @@ export default function LockScreen({
 
       <section className="lockscreen__center">
         <div className="lockscreen__lock" aria-hidden="true">
-          🔒
+          <Lock />
         </div>
 
         <time className="lockscreen__time">{timeFormatter.format(now)}</time>
